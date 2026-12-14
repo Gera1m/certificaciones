@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Aviso de privacidad | Geratech Test</title>
+
+  <meta name="description" content="Aviso de privacidad de Geratech Test, prueba técnica personal de un bot de WhatsApp mediante Meta Cloud API.">
+
+  <style>
+    :root {
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --brand-soft: #e7f4f2;
+      --text: #202124;
+      --body: #3c4043;
+      --muted: #697078;
+      --line: #e5e6e8;
+      --background: #f7f7f9;
+      --warn-bg: #fff6dc;
+      --warn-line: #e2b33c;
+      --warn-text: #7a5600;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--brand); text-underline-offset: 3px; }
+    a:hover { color: var(--brand-dark); }
+
+    /* HEADER */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1120px;
+      min-height: 68px;
+      margin: auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 750;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--brand);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      padding: 7px 13px;
+      border-radius: 100px;
+      transition: background .2s, color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); background: #f0f1f3; }
+
+    .nav-links a[aria-current="page"] {
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      font-weight: 700;
+    }
+
+    /* HERO */
+
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 70px 28px 60px;
+    }
+
+    .hero { max-width: 760px; margin-bottom: 44px; }
+
+    .eyebrow {
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .intro { color: var(--muted); font-size: 18px; max-width: 680px; }
+
+    .meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 100px;
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .pill.exp {
+      background: var(--brand-soft);
+      border-color: transparent;
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+
+    /* LAYOUT */
+
+    .layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 96px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 20px 14px;
+    }
+
+    .toc p {
+      color: #8a8f95;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .toc ol { list-style: none; }
+
+    .toc a {
+      display: block;
+      padding: 6px 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .toc a:hover { color: var(--brand); }
+
+    /* DOCUMENT */
+
+    .doc {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 48px;
+      box-shadow: 0 20px 55px rgba(32, 33, 36, .06);
+    }
+
+    .doc section {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 96px;
+    }
+
+    .doc section:first-of-type { border-top: 0; padding-top: 0; }
+    .doc section:last-of-type { padding-bottom: 0; }
+
+    .doc h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 21px;
+      line-height: 1.3;
+      letter-spacing: -.4px;
+      margin-bottom: 12px;
+    }
+
+    .num { color: var(--brand); font-size: 14px; font-weight: 800; min-width: 22px; }
+
+    .doc p, .doc li { color: var(--body); font-size: 16px; }
+    .doc p + p { margin-top: 12px; }
+    .doc ul { padding-left: 22px; margin-top: 10px; }
+    .doc ul li { margin: 6px 0; }
+    .doc ul li::marker { color: var(--brand); }
+    .doc strong { color: var(--text); }
+
+    .callout {
+      display: flex;
+      gap: 14px;
+      padding: 18px 20px;
+      margin-bottom: 32px;
+      border-radius: 14px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 15px;
+    }
+
+    .callout-icon {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .doc .callout p { color: var(--brand-dark); font-size: 15px; }
+
+    /* CONTACT / STEPS */
+
+    .contact-card {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--background);
+    }
+
+    .contact-card span { color: var(--muted); font-size: 13px; display: block; }
+    .contact-card strong { font-size: 16px; word-break: break-all; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 100px;
+      background: var(--brand);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s;
+    }
+
+    .btn:hover { background: var(--brand-dark); color: white; }
+
+    .doc ol.steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+      padding: 0;
+    }
+
+    .doc ol.steps li {
+      counter-increment: step;
+      position: relative;
+      margin: 0;
+      padding: 18px 20px 18px 64px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .doc ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 20px;
+      top: 18px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .steps strong { display: block; margin-bottom: 2px; }
+
+    .template {
+      margin-top: 14px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: #f3f4f6;
+      color: var(--body);
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* FOOTER */
+
+    footer {
+      max-width: 1120px;
+      margin: auto;
+      padding: 25px 28px 45px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      color: #8a8f95;
+      font-size: 13px;
+    }
+
+    footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    footer a { color: inherit; }
+    footer a:hover { color: var(--brand); }
+    .legal-note { flex-basis: 100%; font-size: 12px; }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; gap: 24px; }
+      .toc { position: static; }
+    }
+
+    @media (max-width: 720px) {
+      header { position: static; }
+      .nav { padding: 14px 20px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .nav-links { margin-left: -13px; }
+      main { padding: 44px 20px 40px; }
+      h1 { letter-spacing: -1.2px; }
+      .intro { font-size: 16px; }
+      .toc { display: none; }
+      .doc { padding: 26px 18px; border-radius: 16px; }
+      .callout { padding: 16px; gap: 12px; }
+      .doc h2 { font-size: 19px; }
+      .doc ol.steps li { padding: 16px 16px 16px 58px; }
+      .doc ol.steps li::before { left: 16px; top: 16px; }
+      .contact-card .btn { width: 100%; justify-content: center; }
+      footer { margin: 0 20px; padding-left: 0; padding-right: 0; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav" aria-label="Documentos legales">
+    <a class="brand" href="privacidad.html">
+      <span class="logo" aria-hidden="true">GT</span>
+      Geratech Test
+    </a>
+
+    <div class="nav-links">
+      <a href="privacidad.html" aria-current="page">Privacidad</a>
+      <a href="terminos.html">Términos</a>
+      <a href="eliminacion-datos.html">Eliminación de datos</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <p class="eyebrow">Geratech Test · Privacidad</p>
+    <h1>Aviso de privacidad</h1>
+    <p class="intro">Cómo se trata la información que envías al bot de prueba Geratech Test.</p>
+
+    <div class="meta">
+      <span class="pill exp"><span class="dot"></span>Prueba técnica experimental</span>
+      <span class="pill">Documentación provisional</span>
+      <span class="pill">Última actualización: 14 de diciembre de 2026</span>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <aside class="toc" aria-label="Contenido">
+      <p>Contenido</p>
+      <nav>
+        <ol>
+          <li><a href="#prueba">1. Sobre esta prueba</a></li>
+          <li><a href="#responsable">2. Responsable y contacto</a></li>
+          <li><a href="#datos">3. Datos que se tratan</a></li>
+          <li><a href="#finalidades">4. Para qué se usan</a></li>
+          <li><a href="#terceros">5. Meta y otros terceros</a></li>
+          <li><a href="#conservacion">6. Conservación</a></li>
+          <li><a href="#derechos">7. Tus derechos</a></li>
+          <li><a href="#cambios">8. Cambios</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article class="doc">
+
+      <div class="callout" role="note">
+        <span class="callout-icon" aria-hidden="true">i</span>
+        <p>Geratech Test es una <strong>prueba técnica personal e independiente</strong>, limitada a participantes invitados mayores de edad. No es un servicio comercial ni de ninguna empresa, y puede cambiar o dejar de funcionar en cualquier momento.</p>
+      </div>
+
+        <section id="prueba">
+          <h2><span class="num">01</span>Sobre esta prueba</h2>
+          <p>Geratech Test es una prueba técnica personal e independiente para validar la integración de un bot con la WhatsApp Business Platform (Cloud API) de Meta.</p>
+          <p>Está destinada únicamente a <strong>pruebas controladas con participantes invitados, mayores de edad</strong>, y su uso es gratuito.</p>
+          <p>Este documento es <strong>provisional</strong>: se elaboró para la etapa de pruebas y se completará y actualizará conforme avance el proyecto, tomando en cuenta la legislación mexicana aplicable.</p>
+        </section>
+
+        <section id="responsable">
+          <h2><span class="num">02</span>Responsable y contacto</h2>
+          <p>Geratech Test es una prueba técnica personal. Para cualquier asunto relacionado con tus datos personales, incluido el ejercicio de tus derechos, puedes contactar al responsable de la prueba en:</p>
+          <div class="contact-card">
+            <div>
+              <span>Correo de contacto</span>
+              <strong>gerabraincodemx@gmail.com</strong>
+            </div>
+            <a class="btn" href="mailto:gerabraincodemx@gmail.com">Escribir correo</a>
+          </div>
+        </section>
+
+        <section id="datos">
+          <h2><span class="num">03</span>Datos que se tratan</h2>
+          <p>Solo se tratan los datos necesarios para recibir y responder mensajes mediante WhatsApp Cloud API:</p>
+          <ul>
+            <li>Tu número de teléfono y nombre de perfil de WhatsApp.</li>
+            <li>El contenido de los mensajes que envías al bot.</li>
+            <li>Los identificadores técnicos, fecha, hora y estado de esos mensajes.</li>
+          </ul>
+          <p>No envíes al bot datos sensibles (salud, información financiera, contraseñas, documentos de identidad) ni datos de otras personas.</p>
+        </section>
+
+        <section id="finalidades">
+          <h2><span class="num">04</span>Para qué se usan</h2>
+          <p>Exclusivamente para recibir y responder tus mensajes y comprobar el funcionamiento de la integración. Tus datos <strong>no se usan para publicidad y no se venden</strong>.</p>
+        </section>
+
+        <section id="terceros">
+          <h2><span class="num">05</span>Meta y otros terceros</h2>
+          <p>Los mensajes se transmiten mediante la infraestructura de WhatsApp, que Meta trata conforme a sus propias políticas. No se han configurado integraciones con otros servicios o proveedores, y tus datos no se transfieren a terceros salvo en los casos previstos por la ley. Si esto cambia, este aviso se actualizará antes.</p>
+        </section>
+
+        <section id="conservacion">
+          <h2><span class="num">06</span>Conservación</h2>
+          <p>Tus datos se conservan solo el tiempo necesario para las finalidades descritas. Puedes pedir su eliminación en cualquier momento desde la página de <a href="eliminacion-datos.html">eliminación de datos</a>.</p>
+        </section>
+
+        <section id="derechos">
+          <h2><span class="num">07</span>Tus derechos</h2>
+          <p>Al participar y escribir al bot consientes este tratamiento. Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO), o revocar tu consentimiento, escribiendo al correo de contacto con tu número de WhatsApp. Podrá requerirse acreditar tu identidad, y recibirás respuesta en los plazos que establece la ley.</p>
+        </section>
+
+        <section id="cambios">
+          <h2><span class="num">08</span>Cambios</h2>
+          <p>Cualquier cambio a este aviso se publicará en esta página con su fecha de actualización.</p>
+        </section>
+
+    </article>
+
+  </div>
+
+</main>
+
+<footer>
+  <span>© 2026 Geratech Test · Prueba técnica personal</span>
+  <nav aria-label="Enlaces legales">
+    <a href="privacidad.html">Privacidad</a>
+    <a href="terminos.html">Términos</a>
+    <a href="eliminacion-datos.html">Eliminación de datos</a>
+    <a href="mailto:gerabraincodemx@gmail.com">Contacto</a>
+  </nav>
+  <span class="legal-note">WhatsApp es una marca de Meta Platforms, Inc. Geratech Test es una prueba independiente y no está afiliado, patrocinado ni respaldado por Meta.</span>
+</footer>
+
+</body>
+</html>
